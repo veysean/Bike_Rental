@@ -1,19 +1,33 @@
 class Pass {
-  final String id;
-  final PassType type; // day, weekly, monthly, annual
+  final String passId;
+  final PassType type;        // day, weekly, monthly, annual
   final double price;
-  final DateTime startDate;
-  final DateTime endDate;
+  final DateTime? startDate;  // Nullable for catalog display
+  final DateTime? endDate;    // Nullable for catalog display
   final bool isActive;
 
   const Pass({
-    required this.id,
+    required this.passId,
     required this.type,
     required this.price,
     required this.startDate,
     required this.endDate,
-    required this.isActive,
+    this.isActive = false,
   });
+
+  // Helper for UI based on PassType
+  String get typeName {
+    switch (type) {
+      case PassType.day:
+        return "1-Day Pass";
+      case PassType.weekly:
+        return "Weekly Pass";
+      case PassType.monthly:
+        return "Monthly Pass";
+      case PassType.annual:
+        return "Annual Pass";
+    }
+  }
 }
 
 enum PassType { day, weekly, monthly, annual }

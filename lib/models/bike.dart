@@ -1,13 +1,11 @@
 class Bike {
-  final String id;
+  final String bikeId;
   final String stationId;
-  final int slot;
   final BikeStatus status;
 
   const Bike({
-    required this.id,
+    required this.bikeId,
     required this.stationId,
-    required this.slot,
     required this.status,
   });
 }
